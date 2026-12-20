@@ -1,27 +1,27 @@
 # Roblox Vault Blueprint
 
-Gotowy szkielet vaulta (Obsidian + git) jako pamięć długoterminowa dla agenta AI piszącego grę na Roblox. Struktura i przykładowe notatki: zachowaj układ, podmień treść na własną grę.
+A ready-made vault skeleton (Obsidian + git) that works as long-term memory for an AI agent building a Roblox game. The notes are examples: keep the structure, replace the content with your own game.
 
-## Start (3 kroki, ~5 minut)
-1. Skopiuj folder do swojego projektu i otwórz go w Obsidianie (opcjonalnie) oraz w Claude Code.
-2. Przeczytaj `00 Start Here.md`, potem podmień `01 Project/Game Overview.md` i `Backlog.md` na swoją grę.
-3. Agent czyta `CLAUDE.md` sam: szuka w `VAULT_INDEX.md`, pisze z powrotem do vaulta po trudnym problemie.
+## Start (3 steps, ~5 minutes)
+1. Click **Use this template** on GitHub, clone your copy, and open the folder in Claude Code (and in Obsidian, optionally).
+2. Read `00 Start Here.md`, then replace `01 Project/Game Overview.md` and `Backlog.md` with your own game.
+3. The agent reads `CLAUDE.md` by itself: it searches `VAULT_INDEX.md` first, and writes back to the vault after solving a hard problem.
 
-## Co jest w środku
-| Ścieżka | Po co |
+## What is inside
+| Path | Purpose |
 |---|---|
-| `CLAUDE.md` | Instrukcja dla agenta: start, praca, zapis na koniec |
-| `VAULT_INDEX.md` | Jedna linia na notatkę, agent robi grep zamiast czytać wszystko |
-| `00`-`08` | Notatki tematyczne: Luau, architektura, dane i ekonomia, UI, audio, debugowanie, publikacja |
-| `09 Modern Roblox APIs.md` | Nowe API zamiast starych (Input Action System, Audio API, itp.) |
-| `_Templates/` | Notatka, ADR, bug, spec systemu, handoff |
-| `.claude/skills/` | 6 skilli: datastore, economy, secure-remotes, debugging, performance-audit, vault-research |
-| `tools/make_index.py` | Przebudowa `VAULT_INDEX.md`: `python tools/make_index.py` |
+| `CLAUDE.md` | Agent instructions: how to start, work, and write back at the end |
+| `VAULT_INDEX.md` | One line per note, so the agent greps instead of reading everything |
+| `00`-`08` | Topic notes: Luau, architecture, data and economy, UI, audio, debugging, shipping |
+| `09 Modern Roblox APIs.md` | New APIs to use instead of the old ones (Input Action System, Audio API, etc.) |
+| `_Templates/` | Note, ADR, bug entry, system spec, session handoff |
+| `.claude/skills/` | 6 skills: datastore, economy, secure-remotes, debugging, performance-audit, vault-research |
+| `tools/make_index.py` | Rebuilds `VAULT_INDEX.md`: `python tools/make_index.py` |
 
-## Zasady
-- Każda notatka ma `evidence:` (roblox-docs / measured / rule-of-thumb / unverified). Nie traktuj `unverified` jak faktu.
-- Zero sekretów w vaultcie.
-- Notatki krótkie, jedna myśl, przykład zamiast teorii.
+## Rules
+- Every note has an `evidence:` field (roblox-docs / measured / rule-of-thumb / unverified). Never treat `unverified` as fact.
+- No secrets in the vault, ever.
+- Keep notes short: one idea per note, examples over theory.
 
-## Licencje
-MIT (`LICENSE`). Skille z cudzych repo: `THIRD_PARTY.md`, `LICENSE-mvvthw.txt`, `LICENSE-Goldenyan0.txt`.
+## Licenses
+MIT (`LICENSE`). Skills adapted from other repos: see `THIRD_PARTY.md`, `LICENSE-mvvthw.txt`, `LICENSE-Goldenyan0.txt`.
