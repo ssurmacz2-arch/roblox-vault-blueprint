@@ -1,0 +1,9 @@
+.obsidian/workspace*.json
+.obsidian/cache
+.trash/
+.env
+*.env
+*.rbxl.lock
+*.rbxlx.lock
+Thumbs.db
+.DS_Store

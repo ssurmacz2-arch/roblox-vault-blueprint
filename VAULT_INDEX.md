@@ -1,0 +1,25 @@
+# Vault Index
+
+One line per note: `path | tags | first sentence`. Grep this first. Regenerate with `python tools/make_index.py`.
+
+00 Start Here.md | index, onboarding | This vault is the memory of one Roblox game project. Your AI agent reads it before it writes code, and writes back to it when it learns something. The notes here are examples: keep the structure, replace the content with your own game.
+01 Project/Backlog.md | project, backlog, example | Order = priority. One line per item: what, why it matters to a player, and the note that explains it. Move finished items to the bottom list with a date.
+01 Project/Decisions/ADR-0001 Rojo and Folder Layout.md | decision, rojo, architecture | Scripts edited inside Studio are hard to review, diff and hand to an AI agent. We want code in plain files under git.
+01 Project/Decisions/ADR-0002 Server Owns Currency.md | decision, security, economy, networking | Any value the client sends can be forged by an exploiter. If the client says "I earned 1,000,000 cash", we must not believe it.
+01 Project/Game Overview.md | project, design, example | > This is a worked example of a filled-in overview for a fictional game. Delete the content, keep the headings. The agent reads this note first in every session, so keep it short and current.
+02 Luau Scripting/Luau Pitfalls.md | luau, pitfalls, ui, datastore | Format: **symptom -> cause -> fix**. Add yours at the bottom; this is the note the agent reads most.
+02 Luau Scripting/Rojo Workflow.md | rojo, tooling, workflow | 1. Install tools with `rokit install` (pins versions in `rokit.toml`; this vault's example project used Rojo 7.7.1).
+03 Architecture and Networking/Server Authority and Remotes.md | networking, security, remotes, anti-exploit | Principle: **the client asks, the server decides.** For Roblox's own server-authority system (client prediction with a server-run game) see `09 Modern Roblox APIs.md`; this note covers the classic RemoteEvent/RemoteFunction approach that most games still use. For a full review, run skill `roblox-secure-remotes`.
+04 Data and Economy/DataStore Rules.md | datastore, data, profilestore, saving | Players leave if they lose progress once. For the full build or a review, run skill `roblox-datastore` (ProfileStore with session locking). Numeric limits (request budgets, value size) change: confirm in the official docs before you design around a number. See `Open Questions.md`.
+04 Data and Economy/Economy Design Notes.md | economy, progression, pricing, design | Use skill `roblox-economy` to design or review a full economy (it interviews you first and avoids hardcoded numbers). These notes are the short version.
+04 Data and Economy/Limited-Slot Codes.md | datastore, codes, rewards, live-ops | Use case: a launch code that gives a reward to the first N players and expires on a date. Design used in an example game; the claim logic could not be tested in an unpublished Studio place (DataStore needs a published place and API access), so test it after publishing.
+05 UI/Simulator UI Layout.md | ui, hud, mobile, layout | Players of tycoons and simulators expect a familiar layout. Use it, then differentiate with palette, names and one or two mechanics.
+06 Audio and VFX/Audio Pipeline and Permissions.md | audio, assets, open-cloud, permissions | Goal: sounds that do not sound AI-generated or "default Roblox". Use real recorded one-shots (CC0 packs such as Kenney's), trim and convert them, upload them as your own assets.
+06 Audio and VFX/Game Feel Checklist.md | vfx, feedback, ui, polish | Principle: **every player action gets visual + audio feedback.** A click with no response feels broken, even if it works.
+07 Debugging and Testing/Bug Log.md | bugs, lessons | Newest first. Format: **Symptom -> Cause -> Fix -> Dead ends.** The agent reads this before touching related code.
+07 Debugging and Testing/Debugging Method.md | debugging, process | The loop that saves hours: **reproduce -> narrow -> find the cause -> fix the cause -> verify -> write it down.**
+07 Debugging and Testing/Testing with Studio MCP.md | testing, studio, mcp, playtest | If your AI agent has the Roblox Studio MCP, it can run the game and check results. These details were learned the hard way.
+08 Shipping and Growth/Launch Checklist.md | launch, publishing, monetization, growth | - [ ] Saving works in a **published** server (join, earn, leave, rejoin)
+09 Modern Roblox APIs.md | api, best-practices, modern | Source: Roblox's own "best practices" feed available through the Studio MCP (`get_best_practices`), snapshot **2026-12-15**. This list changes: re-run the tool and update this note. Evidence label: `roblox-docs`.
+Glossary.md | glossary | - **Rojo:** tool that syncs files on disk to Studio, so code lives in git.
+Open Questions.md | questions, verification | Things this vault does not know yet. The agent adds a line when it cannot support a claim; you resolve it by checking the docs or measuring, then move the answer to the right note with an evidence label.
